@@ -1,0 +1,28 @@
+﻿# Build outputs
+bin/
+obj/
+
+# JetBrains Rider
+.idea/
+
+# Visual Studio
+.vs/
+
+# User-specific files
+*.user
+*.suo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Local application settings containing credentials
+appsettings.json
+appsettings.Development.json
+
+# Backup files
+*.bak
