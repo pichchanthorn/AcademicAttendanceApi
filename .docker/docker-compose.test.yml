@@ -1,0 +1,20 @@
+name: webapp-test
+
+services:
+  api-test:
+    # Reuses the image built for the main API; never builds or pulls
+    image: webappapi:latest
+    pull_policy: never
+    container_name: web-app-api-test
+    ports:
+      - "7002:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      # Isolated copy of the database (restored from backup), same SQL Server container
+      ConnectionStrings__DefaultConnection: "Server=host.docker.internal,1401;Database=AcadamicAttendanceDb_Test;User Id=sa;Password=${SQL_SA_PASSWORD:?SQL_SA_PASSWORD is not set in .docker/.env};TrustServerCertificate=True"
+      Jwt__Key: ${JWT_KEY:?JWT_KEY is not set in .docker/.env}
+      # -test suffix so tokens from this instance are rejected by the main API
+      Jwt__Issuer: ${JWT_ISSUER:-academic-attendance-api}-test
+      Jwt__Audience: ${JWT_AUDIENCE:-academic-attendance-client}-test
+      Jwt__AccessTokenMinutes: ${JWT_ACCESS_TOKEN_MINUTES:-15}
+      Jwt__RefreshTokenDays: ${JWT_REFRESH_TOKEN_DAYS:-7}

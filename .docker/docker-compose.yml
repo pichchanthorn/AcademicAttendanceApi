@@ -1,0 +1,20 @@
+name: webapp
+
+services:
+  api:
+    image: webappapi:latest
+    container_name: web-app-api
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+    ports:
+      - "7001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      # Existing SQL Server container, reached through its published host port
+      ConnectionStrings__DefaultConnection: "Server=host.docker.internal,1401;Database=AcadamicAttendanceDb;User Id=sa;Password=${SQL_SA_PASSWORD:?SQL_SA_PASSWORD is not set in .docker/.env};TrustServerCertificate=True"
+      Jwt__Key: ${JWT_KEY:?JWT_KEY is not set in .docker/.env}
+      Jwt__Issuer: ${JWT_ISSUER:-academic-attendance-api}
+      Jwt__Audience: ${JWT_AUDIENCE:-academic-attendance-client}
+      Jwt__AccessTokenMinutes: ${JWT_ACCESS_TOKEN_MINUTES:-15}
+      Jwt__RefreshTokenDays: ${JWT_REFRESH_TOKEN_DAYS:-7}
